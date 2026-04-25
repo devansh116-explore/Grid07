@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: grid07-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/grid07db
+    username: grid07user
+    password: grid07pass
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 20
+          max-idle: 10
+          min-idle: 2
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.grid07: DEBUG
+    org.springframework.data.redis: INFO
